@@ -2,6 +2,10 @@ services:
   videocoder:
     build: .
     container_name: videocoder
+    # Utilisateur du conteneur : root par défaut (inchangé). Mettre
+    # APP_USER=1000:1000 dans .env pour que les fichiers créés appartiennent
+    # à l'utilisateur de l'hôte (les dossiers montés doivent lui appartenir).
+    user: "${APP_USER:-0:0}"
     ports:
       - "5000:5000"
     volumes:
